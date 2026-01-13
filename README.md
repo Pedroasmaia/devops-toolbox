@@ -6,19 +6,20 @@ Este repositório funciona como um *canivete suíço DevOps*: tudo aquilo que vo
 
 ---
 
-## 📌 Conteúdo
+<details>
+<summary><strong>📌 Conteúdo</strong></summary>
 
 - [Azure DevOps](#azure-devops)
-  - Templates de pipelines
-  - Exemplos de pipelines completos
 - [Scripts](#scripts)
-  - Bash
-  - PowerShell
 - [Documentação](#documentação)
 - [Como usar](#como-usar)
 - [Boas práticas](#boas-práticas)
 - [Contribuindo](#contribuindo)
 - [Licença](#licença)
+
+
+</details>
+
 
 ---
 
