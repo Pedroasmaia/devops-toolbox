@@ -1,4 +1,3 @@
-# templates/docker-build-template.yml
 parameters:
   - name: sonarProjectKey
     default: ""

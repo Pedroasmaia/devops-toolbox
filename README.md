@@ -142,6 +142,13 @@ Regras básicas:
 - Documente novos scripts/templates
 - Não inclua dados sensíveis ou segredos
 
+Instale:
+```bash
+pip install pre-commit
+pre-commit install
+pre-commit run --all-files
+```
+
 ### Padrão de commits (Conventional Commits)
 
 Formato:
