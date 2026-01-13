@@ -1,0 +1,26 @@
+---
+parameters:
+  - name: sonarProjectKey
+    default: ""
+  - name: branchDefault
+    default: ""
+steps:  
+  # Sonar 
+  - task: SonarSource.sonarqube.15B84CA1-B62F-4A2A-A403-89B77A063157.SonarQubePrepare@8
+    displayName: 'Prepare analysis on SonarQube Server'
+    inputs:
+      SonarQube: SonarQube
+      scannerMode: cli
+      cliScannerVersion: 8.0.1.6346
+      configMode: manual
+      cliProjectKey: ${{ parameters.sonarProjectKey }}
+      cliProjectVersion: $(imageVersion)
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/${{ parameters.branchDefault }}')
+
+  - task: SonarSource.sonarqube.6D01813A-9589-4B15-8491-8164AEB38055.SonarQubeAnalyze@8
+    displayName: 'Run Code Analysis'
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/${{ parameters.branchDefault }}')
+
+  - task: SonarSource.sonarqube.291ed61f-1ee4-45d3-b1b0-bf822d9095ef.SonarQubePublish@8
+    displayName: 'Publish Quality Gate Result'
+    condition: eq(variables['Build.SourceBranch'], 'refs/heads/${{ parameters.branchDefault }}')
