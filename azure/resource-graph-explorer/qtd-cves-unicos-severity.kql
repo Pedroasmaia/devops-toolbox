@@ -1,0 +1,18 @@
+securityresources
+| where type =~ "microsoft.security/assessments/subassessments"
+| parse id with * "/assessments/" assessmentKey "/subassessments/" *
+| where assessmentKey == "c0b7cfc6-3172-465a-b378-53c7ff2cc0d5"
+| extend props = parse_json(properties)
+| where tostring(props.status.code) == "Unhealthy"
+| extend
+    severity   = tostring(props.additionalData.vulnerabilityDetails.severity),
+    cveId      = tostring(props.additionalData.vulnerabilityDetails.cveId),
+    resourceId = tostring(props.resourceDetails.id),
+    crName     = tostring(props.resourceDetails.ResourceName),
+    imageName  = tostring(props.additionalData.artifactDetails.repositoryName)
+| where severity !in ("", "None")
+| summarize
+    Critical = dcountif(cveId, severity == "Critical"),
+    High     = dcountif(cveId, severity == "High"),
+    Medium   = dcountif(cveId, severity == "Medium"),
+    Low      = dcountif(cveId, severity == "Low")
