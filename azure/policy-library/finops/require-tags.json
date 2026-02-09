@@ -1,0 +1,61 @@
+{
+  "name": "require-mandatory-tags",
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "properties": {
+    "displayName": "Require mandatory tags (costCenter, owner, environment)",
+    "policyType": "Custom",
+    "mode": "Indexed",
+    "description": "Requires a set of tags on resources to support cost allocation and ownership.",
+    "metadata": {
+      "category": "FinOps",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "requiredTags": {
+        "type": "Array",
+        "defaultValue": ["costCenter", "owner", "environment"],
+        "metadata": {
+          "displayName": "Required tags",
+          "description": "List of tags that must exist on resources."
+        }
+      },
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Deny", "Audit", "Disabled"],
+        "defaultValue": "Deny",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "notEquals": "Microsoft.Resources/subscriptions/resourceGroups"
+          },
+          {
+            "anyOf": [
+              {
+                "value": "[contains(field('tags'), parameters('requiredTags')[0])]",
+                "equals": false
+              },
+              {
+                "value": "[contains(field('tags'), parameters('requiredTags')[1])]",
+                "equals": false
+              },
+              {
+                "value": "[contains(field('tags'), parameters('requiredTags')[2])]",
+                "equals": false
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}

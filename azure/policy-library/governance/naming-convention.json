@@ -1,0 +1,45 @@
+{
+  "name": "enforce-naming-convention",
+  "type": "Microsoft.Authorization/policyDefinitions",
+  "properties": {
+    "displayName": "Enforce naming convention",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Enforces a naming convention using a regex match on resource name.",
+    "metadata": {
+      "category": "Governance",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "namePattern": {
+        "type": "String",
+        "defaultValue": "^[a-z0-9]{2,10}-[a-z0-9]{2,10}-(dev|hml|prd)-[a-z0-9-]{2,24}$",
+        "metadata": {
+          "displayName": "Name pattern (regex)",
+          "description": "Regex pattern to validate the resource name."
+        }
+      },
+      "effect": {
+        "type": "String",
+        "allowedValues": ["Deny", "Audit", "Disabled"],
+        "defaultValue": "Audit",
+        "metadata": {
+          "displayName": "Effect"
+        }
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "name",
+            "notMatch": "[parameters('namePattern')]"
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
