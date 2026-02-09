@@ -183,11 +183,4 @@ Breaking change (quando quebrar compatibilidade):
 Este projeto é licenciado sob a **MIT License**.  
 Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
----
-
-## ✍️ Autor
-
-**Pedro Maia**  
-DevOps Engineer  
-
 > *Automate what can be automated. Document what can’t.*
